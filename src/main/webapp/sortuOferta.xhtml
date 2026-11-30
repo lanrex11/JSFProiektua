@@ -18,6 +18,7 @@
 	padding: 15px;
 }
 
+
 #edukia {
 	display: flex;
 	gap: 200px;
@@ -74,7 +75,15 @@
 						<h:outputLabel value="Irudia:" />
 						<p:fileUpload id="argazkiaIgo" value="#{createSale.file}"
 							listener="#{createSale.argazkiaIgo}" mode="advanced" auto="true"
-							accept="image/*" allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+							accept="image/*" allowTypes="/(\.|\/)(gif|jpe?g|png)$/"
+							dragDropSupport="true" 
+							label="Aukeratu argazkia"
+							update="aurrebista" />
+						<h:panelGroup id="aurrebista" layout="block">
+							<p:graphicImage value="#{createSale.aurrebista}" cache="false"
+								style="max-width: 300px;"
+								rendered="#{createSale.argazkiaAukeratuta}" />
+						</h:panelGroup>
 					</div>
 				</div>
 
@@ -95,8 +104,8 @@
 				<p:commandButton value="Eskaintza sortu"
 					styleClass="p-button-raised" action="#{createSale.eskaintzaSortu}"
 					ajax="false" />
-				<p:button value="Atzera"
-					styleClass="p-button-raised p-button-secondary" />
+				<p:commandButton value="Atzera"
+					styleClass="p-button-raised" action="Main" />
 			</div>
 
 			<h:messages id="mezuak" />

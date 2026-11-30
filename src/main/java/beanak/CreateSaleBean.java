@@ -1,6 +1,8 @@
 package beanak;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.Serializable;
 import java.nio.file.Files;
@@ -13,6 +15,8 @@ import java.util.List;
 
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.SelectEvent;
+import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.StreamedContent;
 import org.primefaces.model.file.UploadedFile;
 
 import businessLogic.BLFacade;
@@ -119,7 +123,7 @@ public class CreateSaleBean implements Serializable {
 			if (file != null && file.getSize() > 0) {
 
 				// Fitxategi tempora sortu --> path SEak erabaki
-				//Benetazko fitxategiaren path Sale klasean definitzen da
+				// Benetazko fitxategiaren path Sale klasean definitzen da
 				Path path = Files.createTempFile("argazkia-", ".jpg");
 				// Edukia sortutako fitxategian kopiatu
 				try (InputStream input = file.getInputStream()) {
@@ -135,16 +139,37 @@ public class CreateSaleBean implements Serializable {
 
 	public boolean eskaintzaSortu() {
 		try {
-			System.out.println(titulua+ " " + deskripzioa+ " " + egoerak.indexOf(egoera)+ " " + 
-					prezioa+ " " + data+ " " + "seller1@gmail.com"+ " " + argazkiaFile);
-			Sale s = facadeBL.createSale(titulua, deskripzioa, egoerak.indexOf(egoera), 
-					prezioa, data, "seller1@gmail.com", argazkiaFile);
+			System.out.println(titulua + " " + deskripzioa + " " + egoerak.indexOf(egoera) + " " + prezioa + " " + data
+					+ " " + "seller1@gmail.com" + " " + argazkiaFile);
+			Sale s = facadeBL.createSale(titulua, deskripzioa, egoerak.indexOf(egoera), prezioa, data,
+					"seller1@gmail.com", argazkiaFile);
 			System.out.println(s);
+			argazkiaFile = null;
+			file = null;
 			return true;
-			//TODO salbuespen desberdinak
+			// TODO salbuespen desberdinak
 		} catch (Exception e) {
 			System.out.println("egiteko....");
 			return false;
 		}
+	}
+
+	// Argazkien aurrebistarako
+	public boolean isArgazkiaAukeratuta() {
+		return argazkiaFile != null && argazkiaFile.exists();
+	}
+
+	public StreamedContent getAurrebista() {
+		if (!isArgazkiaAukeratuta()) {
+			return null;
+		}
+		String type = (file != null && file.getContentType() != null) ? file.getContentType() : "image/jpeg";
+		return DefaultStreamedContent.builder().contentType(type).stream(() -> {
+			try {
+				return new FileInputStream(argazkiaFile);
+			} catch (IOException e) {
+				throw new RuntimeException(e);
+			}
+		}).build();
 	}
 }
