@@ -18,7 +18,6 @@
 	padding: 15px;
 }
 
-
 #edukia {
 	display: flex;
 	gap: 200px;
@@ -40,24 +39,38 @@
 				<div id="datuak">
 					<h2>Produktuaren informazioa</h2>
 					<!-- Titulua -->
+					<!-- Titulua -->
 					<div class="eremua">
 						<h:outputLabel for="titulua" value="Titulua:" />
-						<h:inputText id="titulua" value="#{createSale.titulua}" />
+						<h:inputText id="titulua" value="#{createSale.titulua}"
+							required="true" requiredMessage="Titulua derrigorrezkoa da">
+							<p:ajax event="blur" update="msgTitulua" />
+						</h:inputText>
+						<p:message id="msgTitulua" for="titulua" />
 					</div>
 
 					<!-- Deskripzioa -->
 					<div class="eremua">
 						<h:outputLabel for="deskripzioa" value="Deskripzioa:" />
 						<h:inputTextarea id="deskripzioa"
-							value="#{createSale.deskripzioa}"
-							style="width: 300px; height: 80px;" />
+							value="#{createSale.deskripzioa}" required="true"
+							requiredMessage="Deskripzioa derrigorrezkoa da"
+							style="width: 300px; height: 80px;">
+							<p:ajax event="blur" update="msgDeskripzioa" />
+						</h:inputTextarea>
+						<p:message id="msgDeskripzioa" for="deskripzioa" />
 					</div>
 
 					<!-- Prezioa -->
 					<div class="eremua">
 						<h:outputLabel for="prezioa" value="Prezioa:" />
-						<h:inputText id="prezioa" type="number"
-							value="#{createSale.prezioa}" />
+						<h:inputText id="prezioa" value="#{createSale.prezioa}"
+							validatorMessage="Prezioak 0 baino handiagoa izan behar du"
+							converterMessage="Prezioa zenbaki bat izan behar da">
+							<f:validateDoubleRange minimum="0.01" />
+							<p:ajax event="blur" update="msgPrezioa" />
+						</h:inputText>
+						<p:message id="msgPrezioa" for="prezioa" />
 					</div>
 
 					<!-- Egoera -->
@@ -76,8 +89,7 @@
 						<p:fileUpload id="argazkiaIgo" value="#{createSale.file}"
 							listener="#{createSale.argazkiaIgo}" mode="advanced" auto="true"
 							accept="image/*" allowTypes="/(\.|\/)(gif|jpe?g|png)$/"
-							dragDropSupport="true" 
-							label="Aukeratu argazkia"
+							dragDropSupport="true" label="Aukeratu argazkia"
 							update="aurrebista" />
 						<h:panelGroup id="aurrebista" layout="block">
 							<p:graphicImage value="#{createSale.aurrebista}" cache="false"
@@ -93,8 +105,7 @@
 
 					<p:datePicker id="data" value="#{createSale.data}"
 						pattern="yyyy/MM/dd" inline="true" mindate="#{createSale.gaur}">
-						<p:ajax event="dateSelect" listener="#{createSale.onDateSelect}"
-							update="mezuak"></p:ajax>
+						<p:ajax event="dateSelect" listener="#{createSale.onDateSelect}"></p:ajax>
 					</p:datePicker>
 				</div>
 
@@ -104,11 +115,9 @@
 				<p:commandButton value="Eskaintza sortu"
 					styleClass="p-button-raised" action="#{createSale.eskaintzaSortu}"
 					ajax="false" />
-				<p:commandButton value="Atzera"
-					styleClass="p-button-raised" action="Main" />
+				<p:button value="Atzera" styleClass="p-button-raised"
+					outcome="Main" /> 
 			</div>
-
-			<h:messages id="mezuak" />
 
 		</h:form>
 

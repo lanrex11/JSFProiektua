@@ -14,13 +14,13 @@
 		<h:form>
 			<div id="eskaintzakBilatu">
 				<h:inputText id="filtroa" value="#{bilatuEskaintza.filtro}" />
-				<p:commandButton value="Eskaintza sortu"
+				<p:commandButton value="Eskaintzak bilatu"
 					styleClass="p-button-raised" action="#{bilatuEskaintza.querySales}"
-					ajax="false" />
+					ajax="true" update="taula" />
 			</div>
 			<div class="card">
 				<!-- sale aldagaia definitu p:column-etan -->
-				<p:dataTable var="sale" value="#{bilatuEskaintza.sales}"
+				<p:dataTable id="taula" var="sale" value="#{bilatuEskaintza.sales}"
 					selectionMode="single" rowKey="#{sale.saleNumber}"
 					emptyMessage="Ez da eskaintzarik aurkitu">
 
@@ -52,6 +52,9 @@
 							#{bilatuEskaintza.sales.size()} oferta daude.</span>
 					</f:facet>
 				</p:dataTable>
+			</div>
+			<div>
+				<p:commandButton value="Atzera" action="Main" />
 			</div>
 
 

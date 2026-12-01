@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-	xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets">
+	xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces">
 
 <f:view>
 	<h:head>
@@ -14,9 +14,9 @@
 
 				<h1>Market aplikazioa</h1>
 				<h3>Aukeratu zer egin nahi duzun:</h3>
-				<h:commandButton value="Ikusi ofertak" action="ofertakIkusi"
+				<p:button value="Ikusi ofertak" outcome="ofertakIkusi"
 					style="margin:10px;" />
-				<h:commandButton value="Sortu eskaintza" action="sortuOferta"
+				<p:button value="Sortu eskaintza" outcome="sortuOferta"
 					style="margin:10px;" />
 			</div>
 		</h:form>
