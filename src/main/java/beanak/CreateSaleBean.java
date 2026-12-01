@@ -21,6 +21,9 @@ import org.primefaces.model.file.UploadedFile;
 
 import businessLogic.BLFacade;
 import domain.Sale;
+import exceptions.MustBeLaterThanTodayException;
+import exceptions.ParamNullException;
+import exceptions.SaleAlreadyExistException;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -137,21 +140,35 @@ public class CreateSaleBean implements Serializable {
 		}
 	}
 
-	public boolean eskaintzaSortu() {
+	public String eskaintzaSortu() {
 		try {
 			System.out.println(titulua + " " + deskripzioa + " " + egoerak.indexOf(egoera) + " " + prezioa + " " + data
 					+ " " + "seller1@gmail.com" + " " + argazkiaFile);
 			Sale s = facadeBL.createSale(titulua, deskripzioa, egoerak.indexOf(egoera), prezioa, data,
 					"seller1@gmail.com", argazkiaFile);
 			System.out.println(s);
-			argazkiaFile = null;
-			file = null;
-			return true;
+			
+			
+			atributoakBerrezarri();
+		
+			
+			//Main menuan mezua ikusteko flash-ean gorde
+			FacesContext context = FacesContext.getCurrentInstance();
+			context.getExternalContext().getFlash().setKeepMessages(true);
+			context.addMessage(null, new FacesMessage("Eskaintza ondo sortu da!"));	
+			return "ok";
 			// TODO salbuespen desberdinak
-		} catch (Exception e) {
-			System.out.println("egiteko....");
-			return false;
+		} catch (ParamNullException e) {
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+					"Mesedez bete itzazu atal guztiak", null));
+		} catch (MustBeLaterThanTodayException e) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Mesedez ez aukeratu gaur baino lehenagoko datarik", null));
+		} catch (SaleAlreadyExistException e) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Titulu hau duen eskaintza jada sortua dago", null));
 		}
+		return null;
 	}
 
 	// Argazkien aurrebistarako
@@ -171,5 +188,16 @@ public class CreateSaleBean implements Serializable {
 				throw new RuntimeException(e);
 			}
 		}).build();
+	}
+	
+	private void atributoakBerrezarri() {
+		titulua = "";
+		deskripzioa = "";
+		prezioa = 0f;
+		egoera="";
+		file = null;
+		argazkiaFile = null;
+		data = null;
+		
 	}
 }

@@ -29,4 +29,14 @@
 			<to-view-id>/sortuOferta.xhtml</to-view-id>
 		</navigation-case>
 	</navigation-rule>
+	
+	<navigation-rule>
+	<from-view-id>/sortuOferta.xhtml</from-view-id>
+	<!-- Eskaintza ondo sortzean ==> Main -->
+	<navigation-case>
+		<from-outcome>ok</from-outcome>
+		<to-view-id>/Main.xhtml</to-view-id>
+		<redirect />
+	</navigation-case>
+</navigation-rule>
 </faces-config>
