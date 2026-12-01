@@ -17,6 +17,7 @@
 				<p:commandButton value="Eskaintzak bilatu"
 					styleClass="p-button-raised" action="#{bilatuEskaintza.querySales}"
 					ajax="true" update="taula" />
+				<p:button value="Atzera" outcome="Main" />
 			</div>
 			<div class="card">
 				<!-- sale aldagaia definitu p:column-etan -->
@@ -27,7 +28,7 @@
 					<p:ajax event="rowDblselect"
 						listener="#{bilatuEskaintza.onRowDblSelect}" />
 					<f:facet name="header">
-               		 Eskaintzan dauden produktuak
+               		 Eskaintzan dauden produktuak (Click bikoitza eskaintza ikusteko)
           			</f:facet>
 
 					<p:column headerText="Titulua">
@@ -53,9 +54,7 @@
 					</f:facet>
 				</p:dataTable>
 			</div>
-			<div>
-				<p:commandButton value="Atzera" action="Main" />
-			</div>
+
 
 
 		</h:form>
