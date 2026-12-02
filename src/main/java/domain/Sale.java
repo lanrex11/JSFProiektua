@@ -2,6 +2,8 @@ package domain;
 
 import java.awt.image.BufferedImage;
 import java.io.*;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 
 import javax.imageio.ImageIO;
@@ -18,9 +20,13 @@ public class Sale implements Serializable {
 	private String title;
 	private String description;
 	private int  status;
+	private static ArrayList<String> egoerak = 
+			new ArrayList<String>(Arrays.asList("Berria", "Oso Ona", "Egokia", "Oso zaharra"));
+
 	private float price;
 	private Date pubDate;
 	private String fileName;
+
 	
 	@ManyToOne(targetEntity=Seller.class)
 	private Seller seller;  
@@ -129,6 +135,9 @@ public class Sale implements Serializable {
 	
 	public int getStatus() {
 		return status;
+	}
+	public String getEgoera() {
+		return egoerak.get(status);
 	}
 
 
