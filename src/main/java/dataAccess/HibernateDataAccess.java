@@ -80,6 +80,8 @@ public class HibernateDataAccess {
 
 			em.getTransaction().commit();
 			System.out.println("Db initialized");
+			System.out.println("Hibernaten hasieratua");
+
 		} catch (Exception e) {
 			if (em.getTransaction().isActive()) {
 				em.getTransaction().rollback();
@@ -130,6 +132,7 @@ public class HibernateDataAccess {
 			em.getTransaction().begin();
 
 			Seller seller = em.find(Seller.class, sellerEmail);
+			//seller null ==> Errorea
 			if (seller.doesSaleExists(title)) {
 				em.getTransaction().commit();
 				throw new SaleAlreadyExistException(

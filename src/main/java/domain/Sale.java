@@ -13,7 +13,7 @@ import jakarta.persistence.*;
 public class Sale implements Serializable {	
 	private static final long serialVersionUID = 1L;
 	@Id 
-	//TODO: BEGIRATU @GeneratedValue
+	@GeneratedValue(strategy=GenerationType.IDENTITY)	
 	private Integer saleNumber;
 	private String title;
 	private String description;
@@ -22,6 +22,7 @@ public class Sale implements Serializable {
 	private Date pubDate;
 	private String fileName;
 	
+	@ManyToOne(targetEntity=Seller.class)
 	private Seller seller;  
 	
 	public Sale(){

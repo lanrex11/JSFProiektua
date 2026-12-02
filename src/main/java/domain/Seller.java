@@ -19,7 +19,12 @@ public class Seller implements Serializable {
 	@Id 
 	private String email;
 	private String name; 
-	@OneToMany(fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
+	@OneToMany(
+		    targetEntity = Sale.class,
+		    mappedBy = "seller",
+		    fetch = FetchType.EAGER,
+		    cascade = CascadeType.PERSIST
+	)
 	private List<Sale> sales=new ArrayList<Sale>();
 
 	public Seller() {
