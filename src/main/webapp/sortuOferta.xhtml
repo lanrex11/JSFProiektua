@@ -86,11 +86,13 @@
 					<!-- Irudia -->
 					<div class="eremua">
 						<h:outputLabel value="Irudia:" />
+						
 						<p:fileUpload id="argazkiaIgo" value="#{createSale.file}"
 							listener="#{createSale.argazkiaIgo}" mode="advanced" auto="true"
 							accept="image/*" allowTypes="/(\.|\/)(gif|jpe?g|png)$/"
 							dragDropSupport="true" label="Aukeratu argazkia"
 							update="aurrebista" />
+						
 						<h:panelGroup id="aurrebista" layout="block">
 							<p:graphicImage value="#{createSale.aurrebista}" cache="false"
 								style="max-width: 300px;"
