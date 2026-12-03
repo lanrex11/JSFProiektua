@@ -8,28 +8,12 @@
 
 	<h:head>
 		<title>Oferta sortu</title>
-
-		<style>
-.eremua {
-	margin-bottom: 15px;
-}
-
-.eremua label {
-	padding: 15px;
-}
-
-#edukia {
-	display: flex;
-	gap: 200px;
-	margin: 30px;
-	align-items: flex-start;
-}
-</style>
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 
-	<h:body>
+	<h:body styleClass="page">
 
-		<h:form>
+		<h:form styleClass="content-card create-form">
 
 			<h1>Sortu eskaintza</h1>
 
@@ -52,10 +36,9 @@
 					<!-- Deskripzioa -->
 					<div class="eremua">
 						<h:outputLabel for="deskripzioa" value="Deskripzioa:" />
-						<h:inputTextarea id="deskripzioa"
+						<h:inputTextarea id="deskripzioa" styleClass="description-input"
 							value="#{createSale.deskripzioa}" required="true"
-							requiredMessage="Deskripzioa derrigorrezkoa da"
-							style="width: 300px; height: 80px;">
+							requiredMessage="Deskripzioa derrigorrezkoa da">
 							<p:ajax event="blur" update="msgDeskripzioa" />
 						</h:inputTextarea>
 						<p:message id="msgDeskripzioa" for="deskripzioa" />
@@ -95,7 +78,7 @@
 						
 						<h:panelGroup id="aurrebista" layout="block">
 							<p:graphicImage value="#{createSale.aurrebista}" cache="false"
-								style="max-width: 300px;"
+								styleClass="sale-image-preview"
 								rendered="#{createSale.argazkiaAukeratuta}" />
 						</h:panelGroup>
 					</div>
@@ -113,14 +96,14 @@
 
 			</div>
 
-			<div id="BehekoBotoiak">
+			<div id="BehekoBotoiak" class="button-row form-actions">
 				<p:commandButton value="Eskaintza sortu"
-					styleClass="p-button-raised" action="#{createSale.eskaintzaSortu}"
+					styleClass="action-button" action="#{createSale.eskaintzaSortu}"
 					ajax="false" />
-				<p:button value="Atzera" styleClass="p-button-raised"
+				<p:button value="Atzera" styleClass="action-button action-button-secondary"
 					outcome="Main" /> 
 			</div>
-			<p:messages id="mezuak" styleClass="mezuak"/>
+			<p:messages id="mezuak" styleClass="page-messages" />
 		</h:form>
 
 	</h:body>

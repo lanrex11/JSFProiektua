@@ -8,18 +8,20 @@
 
 	<h:head>
 		<title>Ofertak Ikusi</title>
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 
-	<h:body>
-		<h:form>
-			<div id="eskaintzakBilatu">
-				<h:inputText id="filtroa" value="#{bilatuEskaintza.filtro}" />
+	<h:body styleClass="page">
+		<h:form styleClass="content-card offers-form">
+			<h1>Eskaintzak</h1>
+			<div id="eskaintzakBilatu" class="search-bar">
+				<h:inputText id="filtroa" styleClass="search-input" value="#{bilatuEskaintza.filtro}" />
 				<p:commandButton value="Eskaintzak bilatu"
-					styleClass="p-button-raised" action="#{bilatuEskaintza.querySales}"
+					styleClass="action-button" action="#{bilatuEskaintza.querySales}"
 					ajax="true" update="taula" />
-				<p:button value="Atzera" outcome="Main" />
+				<p:button value="Atzera" styleClass="action-button action-button-secondary" outcome="Main" />
 			</div>
-			<div class="card">
+			<div class="table-card">
 				<!-- sale aldagaia definitu p:column-etan -->
 				<p:dataTable id="taula" var="sale" value="#{bilatuEskaintza.sales}"
 					selectionMode="single" rowKey="#{sale.saleNumber}"

@@ -13,7 +13,7 @@ public class FacadeBean {
 	private FacadeBean() {
 		try {
 			//new HibernateDataAccess() sortzen du
-			boolean hasieratu = false;
+			boolean hasieratu = true;
 			facadeInterface = new BLFacadeImplementation(hasieratu);
 		} catch (Exception e) {
 			System.out.println("FacadeBean: negozioaren logika sortzean errorea: " + e.getMessage());

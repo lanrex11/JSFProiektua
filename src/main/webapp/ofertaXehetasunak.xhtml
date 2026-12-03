@@ -6,46 +6,48 @@
 
 	<h:head>
 		<title>Eskaintzaren xehetasunak</title>
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 
-	<h:body>
+	<h:body styleClass="page">
 
+		<h:form styleClass="content-card detail-card">
 		<h1>Eskaintzaren xehetasunak</h1>
 		<!-- rendered false denean elementua ez da agertuko orrian:-->
 		<!-- div bakoitzen rendered ez jartzeko  h:panelGroup batean sartuko dugu-->
-		<h:panelGroup rendered="#{bilatuEskaintza.selectedSale != null}">
+		<h:panelGroup layout="block" styleClass="detail-content" rendered="#{bilatuEskaintza.selectedSale != null}">
 
 			<h2>Produktuaren informazioa</h2>
 
-			<div style="display: flex; gap: 100px; align-items: flex-start;">
+			<div class="detail-layout">
 
 				<!-- EZKERRA: datuak -->
-				<div>
-					<div>
-						<h:outputLabel value="Titulua:" />
+				<div class="detail-info">
+					<div class="detail-row">
+						<h:outputLabel styleClass="detail-label" value="Titulua:" />
 						<h:outputText value="#{bilatuEskaintza.selectedSale.title}" />
 					</div>
 
-					<div>
-						<h:outputLabel value="Deskripzioa:" />
+					<div class="detail-row">
+						<h:outputLabel styleClass="detail-label" value="Deskripzioa:" />
 						<h:outputText value="#{bilatuEskaintza.selectedSale.description}" />
 					</div>
 
-					<div>
-						<h:outputLabel value="Prezioa: " />
+					<div class="detail-row">
+						<h:outputLabel styleClass="detail-label" value="Prezioa: " />
 						<h:outputText value="#{bilatuEskaintza.selectedSale.price}">
 							<f:convertNumber type="currency" currencySymbol="€"
 								locale="es_ES" />
 						</h:outputText>
 					</div>
 
-					<div>
-						<h:outputLabel value="Egoera:" />
+					<div class="detail-row">
+						<h:outputLabel styleClass="detail-label" value="Egoera:" />
 						<h:outputText value="#{bilatuEskaintza.selectedSale.egoera}" />
 					</div>
 
-					<div>
-						<h:outputLabel value="Publikazio data:" />
+					<div class="detail-row">
+						<h:outputLabel styleClass="detail-label" value="Publikazio data:" />
 						<h:outputText
 							value="#{bilatuEskaintza.selectedSale.publicationDate}">
 							<f:convertDateTime pattern="yyyy/MM/dd" />
@@ -54,9 +56,9 @@
 				</div>
 
 				<!-- ESKUINA: irudia -->
-				<div>
+				<div class="detail-image-wrap">
 					<p:graphicImage value="#{bilatuEskaintza.argazkia}" cache="false"
-						style="max-width: 300px;"
+						styleClass="sale-image"
 						rendered="#{bilatuEskaintza.selectedSale.file != null}" />
 				</div>
 
@@ -64,12 +66,13 @@
 
 		</h:panelGroup>
 
-		<h:outputText value="Ez da eskaintzarik hautatu."
+		<h:outputText styleClass="empty-selection" value="Ez da eskaintzarik hautatu."
 			rendered="#{bilatuEskaintza.selectedSale == null}" />
 
-		<div>
-			<p:button value="Atzera" outcome="ofertakIkusi" />
+		<div class="button-row detail-actions">
+			<p:button value="Atzera" styleClass="action-button action-button-secondary" outcome="ofertakIkusi" />
 		</div>
+		</h:form>
 
 	</h:body>
 

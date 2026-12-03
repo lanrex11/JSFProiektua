@@ -6,19 +6,22 @@
 <f:view>
 	<h:head>
 		<title>Market aplikazioa</title>
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
-	<h:body>
-		<h:form>
-			<div style="text-align: center; margin-top: 100px;">
+	<h:body styleClass="page page-home">
+		<h:form styleClass="home-form">
+			<div class="home-panel">
 
 				<h1>Market aplikazioa</h1>
 				<h3>Aukeratu zer egin nahi duzun:</h3>
-				<p:button value="Ikusi ofertak" outcome="ofertakIkusi"
-					style="margin:10px;" />
-				<p:button value="Sortu eskaintza" outcome="sortuOferta"
-					style="margin:10px;" />
+				<div class="button-row home-actions">
+					<p:button value="Ikusi ofertak" outcome="ofertakIkusi"
+						styleClass="action-button" />
+					<p:button value="Sortu eskaintza" outcome="sortuOferta"
+						styleClass="action-button action-button-secondary" />
+				</div>
 			</div>
-			<p:messages id="mezuak"/>
+			<p:messages id="mezuak" styleClass="page-messages" />
 			
 		</h:form>
 	</h:body>
