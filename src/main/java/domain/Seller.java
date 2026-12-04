@@ -18,7 +18,10 @@ public class Seller implements Serializable {
 	private static final long serialVersionUID = 1L;
 	@Id 
 	private String email;
-	private String name; 
+	private String name;
+	private String password;
+
+
 	@OneToMany(
 		    targetEntity = Sale.class,
 		    mappedBy = "seller",
@@ -31,9 +34,10 @@ public class Seller implements Serializable {
 		super();
 	}
 
-	public Seller(String email, String name) {
+	public Seller(String email, String name, String pass) {
 		this.email = email;
 		this.name = name;
+		this.password = pass;
 	}
 	
 	
@@ -51,6 +55,13 @@ public class Seller implements Serializable {
 
 	public void setName(String name) {
 		this.name = name;
+	}
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
 	}
 	
 

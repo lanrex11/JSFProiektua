@@ -8,7 +8,7 @@ import domain.Sale;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
-
+import exceptions.UserAlreadyExistException;
 
 import java.awt.Image;
 
@@ -50,6 +50,8 @@ public interface BLFacade  {
 	 * @return collection of sales that contain desc and published before pubDate
 	 */
 	 public List<Sale> getPublishedSales(String desc, Date pubDate);
+	 
+	 public String register(String email, String name, String pass) throws UserAlreadyExistException;
 
 	
 	/**

@@ -6,27 +6,21 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.TypedQuery;
-import dataAccess.JPAUtil;
 
 import domain.Seller;
 import domain.Sale;
 import configuration.UtilDate;
-import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.UserAlreadyExistException;
 
 /**
  * It implements the data access to the objectDb database
@@ -54,9 +48,9 @@ public class HibernateDataAccess {
 			em.getTransaction().begin();
 
 			// Create sellers
-			Seller seller1 = new Seller("seller1@gmail.com", "Aitor Fernandez");
-			Seller seller2 = new Seller("seller22@gmail.com", "Ane Gaztañaga");
-			Seller seller3 = new Seller("seller3@gmail.com", "Test Seller");
+			Seller seller1 = new Seller("seller1@gmail.com", "Aitor Fernandez","123");
+			Seller seller2 = new Seller("seller22@gmail.com", "Ane Gaztañaga","111");
+			Seller seller3 = new Seller("seller3@gmail.com", "Test Seller","222");
 
 			// Create products
 			Date today = UtilDate.trim(new Date());
@@ -204,6 +198,32 @@ public class HibernateDataAccess {
 		em.close();
 		return res;
 	}
+	
+	public String register(String email, String name, String pass) throws UserAlreadyExistException {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+
+			if (em.find(Seller.class, email) != null) {
+				throw new UserAlreadyExistException("User already exists: " + email);
+			}
+
+			Seller seller = new Seller(email, name, pass);
+			seller.setPassword(pass);
+			em.persist(seller);
+			em.getTransaction().commit();
+			return "ok_register";
+		} catch (UserAlreadyExistException e) {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			throw e;
+		}  finally {
+			em.close();
+		}
+	}
+
+
 
 	
 

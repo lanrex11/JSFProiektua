@@ -28,7 +28,7 @@
 						<h:outputLabel for="titulua" value="Titulua:" />
 						<h:inputText id="titulua" value="#{createSale.titulua}"
 							required="true" requiredMessage="Titulua derrigorrezkoa da">
-							<p:ajax event="blur" update="msgTitulua" />
+							<p:ajax event="keyup" update="msgTitulua" />
 						</h:inputText>
 						<p:message id="msgTitulua" for="titulua" />
 					</div>
@@ -39,7 +39,7 @@
 						<h:inputTextarea id="deskripzioa" styleClass="description-input"
 							value="#{createSale.deskripzioa}" required="true"
 							requiredMessage="Deskripzioa derrigorrezkoa da">
-							<p:ajax event="blur" update="msgDeskripzioa" />
+							<p:ajax event="keyup" update="msgDeskripzioa" />
 						</h:inputTextarea>
 						<p:message id="msgDeskripzioa" for="deskripzioa" />
 					</div>
@@ -51,7 +51,7 @@
 							validatorMessage="Prezioak 0 baino handiagoa izan behar du"
 							converterMessage="Prezioa zenbaki bat izan behar da">
 							<f:validateDoubleRange minimum="0.01" />
-							<p:ajax event="blur" update="msgPrezioa" />
+							<p:ajax event="keyup" update="msgPrezioa" />
 						</h:inputText>
 						<p:message id="msgPrezioa" for="prezioa" />
 					</div>

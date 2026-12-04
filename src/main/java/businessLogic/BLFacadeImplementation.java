@@ -8,6 +8,7 @@ import domain.Sale;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.UserAlreadyExistException;
 
 import java.awt.image.BufferedImage;
 import java.awt.Image;
@@ -67,6 +68,15 @@ public class BLFacadeImplementation  implements BLFacade {
 			
 			return rides;
 		}
+		
+		
+		public String register(String email, String name, String pass) throws UserAlreadyExistException {
+			return dbManager.register(email, name, pass);
+		}
+		
+		
+		
+		
 	/**
 	    * {@inheritDoc}
 	    */
