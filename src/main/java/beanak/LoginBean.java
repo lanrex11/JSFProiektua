@@ -19,6 +19,7 @@ public class LoginBean implements Serializable {
 	private String email;
 	private String password;
 	private String currentUserName;
+	private boolean currentUserIsSeller;
 	
 	public LoginBean() {
 		facadeBL = FacadeBean.getBusinessLogic();
@@ -32,8 +33,9 @@ public class LoginBean implements Serializable {
 			return null;
 		}
 
-		currentUserName = authenticatedUser instanceof Seller s 
-				?  s.getName() 
+		currentUserIsSeller = authenticatedUser instanceof Seller;
+		currentUserName = authenticatedUser instanceof Seller s
+				? s.getName()
 				: "Administrazaile modua";
 		password = null;
 		FacesContext.getCurrentInstance().addMessage(null,
@@ -46,6 +48,7 @@ public class LoginBean implements Serializable {
 		email = null;
 		password = null;
 		currentUserName = null;
+		currentUserIsSeller = false;
 		FacesContext.getCurrentInstance().getExternalContext().invalidateSession();
 		return "Main?faces-redirect=true";
 	}
@@ -73,5 +76,9 @@ public class LoginBean implements Serializable {
 
 	public boolean isLoggedIn() {
 		return currentUserName != null;
+	}
+
+	public boolean isSeller() {
+		return currentUserIsSeller;
 	}
 }
