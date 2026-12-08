@@ -39,6 +39,14 @@ public class LoginBean implements Serializable {
 		return "ok_login";
 	}
 
+	public String logOut() {
+		email = null;
+		password = null;
+		currentUserName = null;
+		FacesContext.getCurrentInstance().getExternalContext().invalidateSession();
+		return "Main?faces-redirect=true";
+	}
+
 
 	public String getEmail() {
 		return email;

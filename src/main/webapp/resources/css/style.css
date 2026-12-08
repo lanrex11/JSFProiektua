@@ -77,6 +77,43 @@ body.page {
 	background: #475569;
 }
 
+.site-logout-form {
+	margin: 0;
+}
+
+.site-logout-button.ui-button {
+	width: 86px !important;
+	min-width: 86px !important;
+	height: 30px !important;
+	min-height: 30px !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	padding: 2px 6px !important;
+	border: 1px solid #ef4444 !important;
+	border-radius: 7px !important;
+	background: #dc2626 !important;
+	color: #fff !important;
+	font-size: .78rem;
+	font-weight: 650;
+	line-height: 1 !important;
+}
+
+.site-logout-button.ui-button .ui-button-icon-left {
+	position: static !important;
+	margin: 0 !important;
+}
+
+.site-logout-button.ui-button .ui-button-text {
+	padding: 0 !important;
+}
+
+.site-logout-button.ui-button:hover {
+	border-color: #f87171 !important;
+	background: #b91c1c !important;
+}
+
 h1,
 h2,
 h3 {

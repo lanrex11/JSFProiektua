@@ -1,10 +1,16 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
-	xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets">
+	xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets"
+	xmlns:p="primefaces">
 	<header class="site-header">
 		<h:link value="Market" outcome="Main" styleClass="site-brand" />
 		<div class="site-header-user">
 			<h:outputText value="#{login.currentUserName}"
 				rendered="#{login.loggedIn}" styleClass="site-user-name" />
+			<h:form rendered="#{login.loggedIn}" styleClass="site-logout-form">
+				<p:commandButton value="Atera" icon="pi pi-sign-out"
+					action="#{login.logOut}" ajax="false"
+					styleClass="site-logout-button" />
+			</h:form>
 			<h:link value="Erregistratu" outcome="register"
 				rendered="#{not login.loggedIn}" styleClass="site-register-link" />
 			<h:link value="Saioa hasi" outcome="Login"
