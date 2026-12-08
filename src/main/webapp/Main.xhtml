@@ -16,14 +16,12 @@
 				<h1>Market aplikazioa</h1>
 				<h3>Aukeratu zer egin nahi duzun:</h3>
 				<div class="button-row home-actions">
-					<p:button value="Saioa hasi" outcome="Login"
-						styleClass="action-button"/>
 					<p:button value="Ikusi ofertak" outcome="ofertakIkusi"
 						styleClass="action-button" />
 					<p:button value="Sortu eskaintza" outcome="sortuOferta"
-						styleClass="action-button action-button-secondary" />
-					<p:button value="Erregistratu" outcome="register"
-						styleClass="action-button action-button-secondary"/>
+						styleClass="action-button action-button-secondary"
+						rendered="#{login.loggedIn}" />
+
 				</div>
 			</div>
 			<p:messages id="mezuak" styleClass="page-messages" />

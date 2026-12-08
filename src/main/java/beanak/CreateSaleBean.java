@@ -27,6 +27,7 @@ import exceptions.SaleAlreadyExistException;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 //import gui.Utils;
 
@@ -45,6 +46,9 @@ public class CreateSaleBean implements Serializable {
 	private Date data;
 
 	private BLFacade facadeBL;
+	
+	@Inject
+	private LoginBean loginBean;
 
 	// TODO Facadetik irakurri
 	public CreateSaleBean() {
@@ -142,13 +146,8 @@ public class CreateSaleBean implements Serializable {
 
 	public String eskaintzaSortu() {
 		try {
-			System.out.println(titulua + " " + deskripzioa + " " + egoerak.indexOf(egoera) + " " + prezioa + " " + data
-					+ " " + "seller1@gmail.com" + " " + argazkiaFile);
 			Sale s = facadeBL.createSale(titulua, deskripzioa, egoerak.indexOf(egoera), prezioa, data,
-					"seller1@gmail.com", argazkiaFile);
-			System.out.println(s);
-			
-			
+					loginBean.getEmail(), argazkiaFile);			
 			atributoakBerrezarri();
 		
 			
