@@ -5,32 +5,14 @@
 	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
     https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
 	version="3.0">
-	
-	<!--  Main-era itzultzeko 
-	<navigation-rule>
-		<from-view-id>*</from-view-id>  
-		Edozein bistatik
 
-		<navigation-case>
-			<from-outcome>Main</from-outcome>
-			<to-view-id>/Main.xhtml</to-view-id>
-		</navigation-case>
-	</navigation-rule>
-
-	Main-etik beste menuetara
-	<navigation-rule>
-		<from-view-id>/Main.xhtml</from-view-id>
-		<navigation-case>
-			<from-outcome>ofertakIkusi</from-outcome>
-			<to-view-id>/ofertakIkusi.xhtml</to-view-id>
-		</navigation-case>
-
-		<navigation-case>
-			<from-outcome>sortuOferta</from-outcome>
-			<to-view-id>/sortuOferta.xhtml</to-view-id>
-		</navigation-case>
-	</navigation-rule>
-	-->
+	<!-- Main-era itzultzeko <navigation-rule> <from-view-id>*</from-view-id> 
+		Edozein bistatik <navigation-case> <from-outcome>Main</from-outcome> <to-view-id>/Main.xhtml</to-view-id> 
+		</navigation-case> </navigation-rule> Main-etik beste menuetara <navigation-rule> 
+		<from-view-id>/Main.xhtml</from-view-id> <navigation-case> <from-outcome>ofertakIkusi</from-outcome> 
+		<to-view-id>/ofertakIkusi.xhtml</to-view-id> </navigation-case> <navigation-case> 
+		<from-outcome>sortuOferta</from-outcome> <to-view-id>/sortuOferta.xhtml</to-view-id> 
+		</navigation-case> </navigation-rule> -->
 
 
 	<navigation-rule>
@@ -38,9 +20,32 @@
 
 		<!-- Eskaintza ondo sortzean ==> Main -->
 		<navigation-case>
-			<from-outcome>ok</from-outcome>
+			<from-outcome>ok_oferta</from-outcome>
 			<to-view-id>/Main.xhtml</to-view-id>
 			<redirect />
 		</navigation-case>
 	</navigation-rule>
+	<navigation-rule>
+		<from-view-id>/register.xhtml</from-view-id>
+
+		<!-- Eskaintza ondo sortzean ==> Main -->
+		<navigation-case>
+			<from-outcome>ok_register</from-outcome>
+			<to-view-id>/Main.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/Login.xhtml</from-view-id>
+
+		<!-- Eskaintza ondo sortzean ==> Main -->
+		<navigation-case>
+			<from-outcome>ok_login</from-outcome>
+			<to-view-id>/Main.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+	</navigation-rule>
+
+
 </faces-config>

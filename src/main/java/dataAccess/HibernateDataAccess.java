@@ -209,7 +209,6 @@ public class HibernateDataAccess {
 			}
 
 			Seller seller = new Seller(email, name, pass);
-			seller.setPassword(pass);
 			em.persist(seller);
 			em.getTransaction().commit();
 			return "ok_register";
@@ -219,6 +218,24 @@ public class HibernateDataAccess {
 			}
 			throw e;
 		}  finally {
+			em.close();
+		}
+	}
+
+	public Seller isLogin(String email, String pass) {
+		if (email == null || pass == null) {
+			return null;
+		}
+
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			TypedQuery<Seller> query = em.createQuery(
+					"SELECT s FROM Seller s WHERE s.email = ?1 AND s.password = ?2", Seller.class);
+			query.setParameter(1, email.trim());
+			query.setParameter(2, pass.trim());
+			List<Seller> sellers = query.getResultList();
+			return sellers.isEmpty() ? null : sellers.get(0);
+		} finally {
 			em.close();
 		}
 	}

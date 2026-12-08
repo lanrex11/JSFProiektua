@@ -1,0 +1,66 @@
+package beanak;
+
+import java.io.Serializable;
+
+import businessLogic.BLFacade;
+import domain.Seller;
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.inject.Named;
+
+@Named("login")
+@SessionScoped
+public class LoginBean implements Serializable {
+	private static final long serialVersionUID = 1L;
+
+	private transient BLFacade facadeBL;
+	private String email;
+	private String password;
+	private String currentUserName;
+	
+	public LoginBean() {
+		facadeBL = FacadeBean.getBusinessLogic();
+	}
+
+	public String login() {
+		Seller authenticatedSeller = facadeBL.isLogin(email, password.trim());
+		if (authenticatedSeller == null) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Emaila edo pasahitza ez dira zuzenak.", null));
+			return null;
+		}
+
+		currentUserName = authenticatedSeller.getName();
+		password = null;
+		FacesContext.getCurrentInstance().addMessage(null,
+				new FacesMessage(FacesMessage.SEVERITY_INFO, "Saioa hasi duzu.", null));
+		FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
+		return "ok_login";
+	}
+
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public String getCurrentUserName() {
+		return currentUserName;
+	}
+
+	public boolean isLoggedIn() {
+		return currentUserName != null;
+	}
+}

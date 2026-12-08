@@ -156,7 +156,7 @@ public class CreateSaleBean implements Serializable {
 			FacesContext context = FacesContext.getCurrentInstance();
 			context.getExternalContext().getFlash().setKeepMessages(true);
 			context.addMessage(null, new FacesMessage("Eskaintza ondo sortu da!"));	
-			return "ok";
+			return "ok_oferta";
 		} catch (ParamNullException e) {
 			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
 					"Mesedez bete itzazu atal guztiak", null));

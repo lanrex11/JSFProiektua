@@ -31,10 +31,10 @@ public class RegisterBean implements Serializable {
 			return null;
 		}
 		try {
-			facadeBL.register(email.trim(), name.trim(), password.trim());
+			String res = facadeBL.register(email.trim(), name.trim(), password.trim());
 			addMessage(FacesMessage.SEVERITY_INFO, "Erregistroa osatu da.");
 			FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
-			return "Main?faces-redirect=true";
+			return res;
 		} catch (UserAlreadyExistException e) {
 			addMessage(FacesMessage.SEVERITY_ERROR, "Email hau dagoeneko erregistratuta dago.");
 			return null;
