@@ -9,6 +9,7 @@
 		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 	<h:body styleClass="page page-home">
+		<ui:include src="/WEB-INF/facelets/templates/Header.xhtml" />
 		<h:form styleClass="home-form">
 			<div class="home-panel">
 
@@ -16,13 +17,13 @@
 				<h3>Aukeratu zer egin nahi duzun:</h3>
 				<div class="button-row home-actions">
 					<p:button value="Saioa hasi" outcome="Login"
-						styleClass="action-button" />
+						styleClass="action-button"/>
 					<p:button value="Ikusi ofertak" outcome="ofertakIkusi"
 						styleClass="action-button" />
 					<p:button value="Sortu eskaintza" outcome="sortuOferta"
 						styleClass="action-button action-button-secondary" />
 					<p:button value="Erregistratu" outcome="register"
-						styleClass="action-button action-button-secondary" />
+						styleClass="action-button action-button-secondary"/>
 				</div>
 			</div>
 			<p:messages id="mezuak" styleClass="page-messages" />

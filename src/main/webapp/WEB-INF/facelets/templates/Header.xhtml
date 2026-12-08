@@ -1,0 +1,15 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets">
+	<header class="site-header">
+		<h:link value="Market" outcome="Main" styleClass="site-brand" />
+		<div class="site-header-user">
+			<h:outputText value="#{login.currentUserName}"
+				rendered="#{login.loggedIn}" styleClass="site-user-name" />
+			<h:link value="Erregistratu" outcome="register"
+				rendered="#{not login.loggedIn}" styleClass="site-register-link" />
+			<h:link value="Saioa hasi" outcome="Login"
+				rendered="#{not login.loggedIn}" styleClass="site-login-link" />
+
+		</div>
+	</header>
+</ui:composition>

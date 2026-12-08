@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-	xmlns:p="primefaces" xmlns:f="jakarta.faces.core">
+	xmlns:p="primefaces" xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets">
 
 <f:view>
 
@@ -10,6 +10,7 @@
 	</h:head>
 
 	<h:body styleClass="page">
+		<ui:include src="/WEB-INF/facelets/templates/Header.xhtml" />
 
 		<h:form styleClass="content-card detail-card">
 		<h1>Eskaintzaren xehetasunak</h1>
