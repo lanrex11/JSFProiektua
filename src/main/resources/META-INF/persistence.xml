@@ -9,6 +9,7 @@ https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
 		<!-- Entitate-klaseak -->
 		<class>domain.Sale</class>
 		<class>domain.Seller</class>
+		<class>domain.Admin</class>
 	
 		<properties>
 			<property name="jakarta.persistence.jdbc.driver"

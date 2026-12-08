@@ -15,6 +15,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 
 import domain.Seller;
+import domain.Admin;
 import domain.Sale;
 import configuration.UtilDate;
 import exceptions.MustBeLaterThanTodayException;
@@ -49,8 +50,10 @@ public class HibernateDataAccess {
 
 			// Create sellers
 			Seller seller1 = new Seller("seller1@gmail.com", "Aitor Fernandez","123");
-			Seller seller2 = new Seller("seller22@gmail.com", "Ane Gaztañaga","111");
+			Seller seller2 = new Seller("seller22@gmailasd.com", "Ane Gaztañaga","111");
 			Seller seller3 = new Seller("seller3@gmail.com", "Test Seller","222");
+			
+			Admin admin = new Admin("ad1@admin.com", "admin");
 
 			// Create products
 			Date today = UtilDate.trim(new Date());
@@ -71,6 +74,7 @@ public class HibernateDataAccess {
 			em.persist(seller1);
 			em.persist(seller2);
 			em.persist(seller3);
+			em.persist(admin);
 
 			em.getTransaction().commit();
 			System.out.println("Db initialized");
