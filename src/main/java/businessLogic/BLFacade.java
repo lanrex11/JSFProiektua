@@ -6,6 +6,7 @@ import java.util.List;
 
 import domain.Sale;
 import domain.Seller;
+import domain.User;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
@@ -53,7 +54,7 @@ public interface BLFacade  {
 	 public List<Sale> getPublishedSales(String desc, Date pubDate);
 	 
 	 public String register(String email, String name, String pass) throws UserAlreadyExistException;
-	 public Seller isLogin(String email, String pass);
+	 public User isLogin(String email, String pass);
 
 	
 	/**

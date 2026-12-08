@@ -15,6 +15,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 
 import domain.Seller;
+import domain.User;
 import domain.Admin;
 import domain.Sale;
 import configuration.UtilDate;
@@ -226,19 +227,19 @@ public class HibernateDataAccess {
 		}
 	}
 
-	public Seller isLogin(String email, String pass) {
+	public User isLogin(String email, String pass) {
 		if (email == null || pass == null) {
 			return null;
 		}
 
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
-			TypedQuery<Seller> query = em.createQuery(
-					"SELECT s FROM Seller s WHERE s.email = ?1 AND s.password = ?2", Seller.class);
+			TypedQuery<User> query = em.createQuery(
+					"SELECT u FROM User u WHERE u.email = ?1 AND u.password = ?2", User.class);
 			query.setParameter(1, email.trim());
 			query.setParameter(2, pass.trim());
-			List<Seller> sellers = query.getResultList();
-			return sellers.isEmpty() ? null : sellers.get(0);
+			List<User> users = query.getResultList();
+			return users.isEmpty() ? null : users.get(0);
 		} finally {
 			em.close();
 		}

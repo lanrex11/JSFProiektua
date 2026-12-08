@@ -4,6 +4,7 @@ import java.io.Serializable;
 
 import businessLogic.BLFacade;
 import domain.Seller;
+import domain.User;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -24,14 +25,16 @@ public class LoginBean implements Serializable {
 	}
 
 	public String login() {
-		Seller authenticatedSeller = facadeBL.isLogin(email, password.trim());
-		if (authenticatedSeller == null) {
+		User authenticatedUser = facadeBL.isLogin(email, password.trim());
+		if (authenticatedUser == null) {
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Emaila edo pasahitza ez dira zuzenak.", null));
 			return null;
 		}
 
-		currentUserName = authenticatedSeller.getName();
+		currentUserName = authenticatedUser instanceof Seller s 
+				?  s.getName() 
+				: "Administrazaile modua";
 		password = null;
 		FacesContext.getCurrentInstance().addMessage(null,
 				new FacesMessage(FacesMessage.SEVERITY_INFO, "Saioa hasi duzu.", null));

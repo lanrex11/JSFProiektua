@@ -6,6 +6,7 @@ import java.util.List;
 import dataAccess.HibernateDataAccess;
 import domain.Sale;
 import domain.Seller;
+import domain.User;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
@@ -75,7 +76,7 @@ public class BLFacadeImplementation  implements BLFacade {
 			return dbManager.register(email, name, pass);
 		}
 
-		public Seller isLogin(String email, String pass) {
+		public User isLogin(String email, String pass) {
 			return dbManager.isLogin(email, pass);
 		}
 		
