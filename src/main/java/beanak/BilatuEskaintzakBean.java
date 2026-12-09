@@ -15,9 +15,12 @@ import org.primefaces.model.StreamedContent;
 
 import businessLogic.BLFacade;
 import domain.Sale;
+import enums.SaleStatusType;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.ExternalContext;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 @Named("bilatuEskaintza")
@@ -29,6 +32,9 @@ public class BilatuEskaintzakBean implements Serializable {
 	private List<Sale> sales;
 	private BLFacade facadeBL;
 	private Sale selectedSale;
+	private String reportReason;
+	@Inject
+	private LoginBean loginBean;
 
 	public BilatuEskaintzakBean() {
 		facadeBL = FacadeBean.getBusinessLogic();
@@ -59,6 +65,49 @@ public class BilatuEskaintzakBean implements Serializable {
 
 	public void setSelectedSale(Sale selectedSale) {
 		this.selectedSale = selectedSale;
+	}
+
+	public String getReportReason() {
+		return reportReason;
+	}
+
+	public void setReportReason(String reportReason) {
+		this.reportReason = reportReason;
+	}
+
+	public boolean isSelectedSaleOnSale() {
+		return selectedSale != null && selectedSale.getSaleStatus() == SaleStatusType.ON_SALE;
+	}
+
+	public String reportSelectedSale() {
+		FacesContext context = FacesContext.getCurrentInstance();
+		
+		if (selectedSale == null || reportReason == null || reportReason.isBlank()) {
+			context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+					"Aukeratu eskaintza bat eta idatzi arrazoia.", null));
+			return null;
+		}
+
+		Integer saleNumber = selectedSale.getSaleNumber();
+		if (!facadeBL.reportSale(saleNumber, reportReason)) {
+			context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+					"Eskaintza ezin izan da katalogotik kendu.", null));
+			return null;
+		}
+
+		selectedSale.setSaleStatus(SaleStatusType.ADMIN_REPORTED);
+		for (int i = 0; i < sales.size(); i++) {
+			if (saleNumber.equals(sales.get(i).getSaleNumber())) {
+				sales.remove(i);
+				break;
+			}
+		}
+		selectedSale = null;
+		reportReason = null;
+		context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO,
+				"Eskaintza katalogotik kendu da eta txostena gorde da.", null));
+		context.getExternalContext().getFlash().setKeepMessages(true);
+		return "reportatuta";
 	}
 	
 	public void onRowDblSelect(SelectEvent<Sale> event) throws IOException {

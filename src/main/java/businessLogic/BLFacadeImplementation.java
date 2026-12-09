@@ -79,6 +79,10 @@ public class BLFacadeImplementation  implements BLFacade {
 		public User isLogin(String email, String pass) {
 			return dbManager.isLogin(email, pass);
 		}
+
+		public boolean reportSale(Integer saleNumber, String reason) {
+			return dbManager.reportSale(saleNumber, reason);
+		}
 		
 		
 		

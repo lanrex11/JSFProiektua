@@ -114,6 +114,28 @@ body.page {
 	background: #b91c1c !important;
 }
 
+.admin-report-form {
+	margin-top: 28px;
+	padding: 20px;
+	border: 1px solid #7f1d1d;
+	border-radius: 12px;
+	background: rgba(69, 10, 10, .22);
+}
+
+.admin-report-form h2 {
+	margin-bottom: 16px;
+}
+
+.admin-report-button.ui-button {
+	border-color: #b91c1c !important;
+	background: #991b1b !important;
+}
+
+.admin-report-button.ui-button:hover {
+	border-color: #ef4444 !important;
+	background: #b91c1c !important;
+}
+
 h1,
 h2,
 h3 {

@@ -70,9 +70,27 @@
 		<h:outputText styleClass="empty-selection" value="Ez da eskaintzarik hautatu."
 			rendered="#{bilatuEskaintza.selectedSale == null}" />
 
+		<h:panelGroup layout="block" styleClass="admin-report-form"
+			rendered="#{login.admin}"
+			disabled="#{not bilatuEskaintza.selectedSaleOnSale}">
+			<br/>
+			<h2>Kendu eskaintza katalogotik</h2>
+			<div class="eremua">
+				<h:outputLabel for="reportReason" value="Arrazoia:" />
+				<p:inputTextarea id="reportReason" value="#{bilatuEskaintza.reportReason}"
+					rows="3" maxlength="1000" required="true"
+					requiredMessage="Idatzi eskaintza kentzeko arrazoia." />
+				<p:message for="reportReason" />
+			</div>
+			<p:commandButton value="Kendu katalogotik"
+				action="#{bilatuEskaintza.reportSelectedSale}" ajax="false"
+				styleClass="action-button admin-report-button" />
+		</h:panelGroup>
+
 		<div class="button-row detail-actions">
 			<p:button value="Atzera" styleClass="action-button action-button-secondary" outcome="ofertakIkusi" />
 		</div>
+		<p:messages id="mezuak" styleClass="page-messages" />
 		</h:form>
 
 	</h:body>

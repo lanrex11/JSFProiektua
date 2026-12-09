@@ -46,6 +46,14 @@
 			<redirect />
 		</navigation-case>
 	</navigation-rule>
+	<navigation-rule>
+		<from-view-id>/ofertaXehetasunak.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>reportatuta</from-outcome>
+			<to-view-id>/ofertakIkusi.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+	</navigation-rule>
 
 
 </faces-config>

@@ -10,6 +10,7 @@ https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
 		<class>domain.Sale</class>
 		<class>domain.Seller</class>
 		<class>domain.Admin</class>
+		<class>domain.Report</class>
 	
 		<properties>
 			<property name="jakarta.persistence.jdbc.driver"

@@ -3,6 +3,7 @@ package beanak;
 import java.io.Serializable;
 
 import businessLogic.BLFacade;
+import domain.Admin;
 import domain.Seller;
 import domain.User;
 import jakarta.enterprise.context.SessionScoped;
@@ -20,6 +21,7 @@ public class LoginBean implements Serializable {
 	private String password;
 	private String currentUserName;
 	private boolean currentUserIsSeller;
+	private boolean currentUserIsAdmin;
 	
 	public LoginBean() {
 		facadeBL = FacadeBean.getBusinessLogic();
@@ -34,6 +36,7 @@ public class LoginBean implements Serializable {
 		}
 
 		currentUserIsSeller = authenticatedUser instanceof Seller;
+		currentUserIsAdmin = authenticatedUser instanceof Admin;
 		currentUserName = authenticatedUser instanceof Seller s
 				? s.getName()
 				: "Administrazaile modua";
@@ -49,6 +52,7 @@ public class LoginBean implements Serializable {
 		password = null;
 		currentUserName = null;
 		currentUserIsSeller = false;
+		currentUserIsAdmin = false;
 		FacesContext.getCurrentInstance().getExternalContext().invalidateSession();
 		return "Main?faces-redirect=true";
 	}
@@ -80,5 +84,9 @@ public class LoginBean implements Serializable {
 
 	public boolean isSeller() {
 		return currentUserIsSeller;
+	}
+
+	public boolean isAdmin() {
+		return currentUserIsAdmin;
 	}
 }

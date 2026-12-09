@@ -17,7 +17,9 @@ import jakarta.persistence.TypedQuery;
 import domain.Seller;
 import domain.User;
 import domain.Admin;
+import domain.Report;
 import domain.Sale;
+import enums.SaleStatusType;
 import configuration.UtilDate;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
@@ -167,8 +169,10 @@ public class HibernateDataAccess {
 		EntityManager em = JPAUtil.getEntityManager();
 		
 		List<Sale> res = new ArrayList<Sale>();
-		TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1", Sale.class);
+		TypedQuery<Sale> query = em.createQuery(
+				"SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.saleStatus = ?2", Sale.class);
 		query.setParameter(1, "%" + desc + "%");
+		query.setParameter(2, SaleStatusType.ON_SALE);
 
 		//Lazy erabiltzen bada, produktuak kargatu
 		List<Sale> sales = query.getResultList();
@@ -190,10 +194,12 @@ public class HibernateDataAccess {
 		System.out.println(">> DataAccess: getProducts=> from= " + desc);
 		EntityManager em = JPAUtil.getEntityManager();
 		List<Sale> res = new ArrayList<Sale>();
-		TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.pubDate <=?2",
+		TypedQuery<Sale> query = em.createQuery(
+				"SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.pubDate <= ?2 AND s.saleStatus = ?3",
 				Sale.class);
 		query.setParameter(1, "%" + desc + "%");
 		query.setParameter(2, pubDate);
+		query.setParameter(3, SaleStatusType.ON_SALE);
 
 		//Lazy erabiltzen bada, produktuak kargatu
 		List<Sale> sales = query.getResultList();
@@ -202,6 +208,36 @@ public class HibernateDataAccess {
 		}
 		em.close();
 		return res;
+	}
+
+	public boolean reportSale(Integer saleNumber, String reason) {
+		if (saleNumber == null || reason == null || reason.length() == 0) {
+			return false;
+		}
+
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			Sale sale = em.find(Sale.class, saleNumber);
+			
+			//Arazoak ez egotea ziurtatu
+			if (sale == null || sale.getSaleStatus() != SaleStatusType.ON_SALE) {
+				em.getTransaction().rollback();
+				return false;
+			}
+
+			sale.setSaleStatus(SaleStatusType.ADMIN_REPORTED);
+			em.persist(new Report(reason.trim(), sale, sale.getSeller()));
+			em.getTransaction().commit();
+			return true;
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			throw e;
+		} finally {
+			em.close();
+		}
 	}
 	
 	public String register(String email, String name, String pass) throws UserAlreadyExistException {

@@ -55,6 +55,7 @@ public interface BLFacade  {
 	 
 	 public String register(String email, String name, String pass) throws UserAlreadyExistException;
 	 public User isLogin(String email, String pass);
+	 public boolean reportSale(Integer saleNumber, String reason);
 
 	
 	/**

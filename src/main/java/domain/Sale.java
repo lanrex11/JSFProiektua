@@ -8,6 +8,7 @@ import java.util.Date;
 
 import javax.imageio.ImageIO;
 import jakarta.persistence.*;
+import enums.SaleStatusType;
 
 
 
@@ -20,6 +21,8 @@ public class Sale implements Serializable {
 	private String title;
 	private String description;
 	private int  status;
+	@Enumerated(EnumType.STRING)
+	private SaleStatusType saleStatus;
 	private static ArrayList<String> egoerak = 
 			new ArrayList<String>(Arrays.asList("Berria", "Oso Ona", "Egokia", "Oso zaharra"));
 
@@ -43,6 +46,7 @@ public class Sale implements Serializable {
 		this.status = status;
 		this.price=price;
 		this.pubDate=pubDate;
+		this.saleStatus = SaleStatusType.ON_SALE;
 		if (file!=null) {
 		    this.fileName=file.getName();
 			try {
@@ -148,6 +152,14 @@ public class Sale implements Serializable {
 	 */	
 	public void setStatus(int status) {
 		this.status = status;
+	}
+
+	public SaleStatusType getSaleStatus() {
+		return saleStatus;
+	}
+
+	public void setSaleStatus(SaleStatusType saleStatus) {
+		this.saleStatus = saleStatus;
 	}
 	
 	
