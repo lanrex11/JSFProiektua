@@ -180,7 +180,7 @@ public class HibernateDataAccess {
 		//Lazy erabiltzen bada, produktuak kargatu
 		List<Sale> sales = query.getResultList();
 		for (Sale sale : sales) {
-			if (sale.getSeller().getEmail() != email)
+			if (!sale.getSeller().getEmail().equals(email))
 				res.add(sale);
 		}
 		em.close();
