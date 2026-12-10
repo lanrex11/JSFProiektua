@@ -18,6 +18,7 @@ public class LoginBean implements Serializable {
 
 	private transient BLFacade facadeBL;
 	private String email;
+	private String currentUserEmail;
 	private String password;
 	private String currentUserName;
 	private boolean currentUserIsSeller;
@@ -37,6 +38,7 @@ public class LoginBean implements Serializable {
 
 		currentUserIsSeller = authenticatedUser instanceof Seller;
 		currentUserIsAdmin = authenticatedUser instanceof Admin;
+		currentUserEmail = authenticatedUser.getEmail();
 		currentUserName = authenticatedUser instanceof Seller s
 				? s.getName()
 				: "Administrazaile modua";
@@ -49,6 +51,7 @@ public class LoginBean implements Serializable {
 
 	public String logOut() {
 		email = null;
+		currentUserEmail = null;
 		password = null;
 		currentUserName = null;
 		currentUserIsSeller = false;
@@ -60,6 +63,10 @@ public class LoginBean implements Serializable {
 
 	public String getEmail() {
 		return email;
+	}
+
+	public String getCurrentUserEmail() {
+		return currentUserEmail;
 	}
 
 	public void setEmail(String email) {

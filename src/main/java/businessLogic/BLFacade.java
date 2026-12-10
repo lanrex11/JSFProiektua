@@ -5,6 +5,7 @@ import java.util.Date;
 import java.util.List;
 
 import domain.Sale;
+import domain.Report;
 import domain.Seller;
 import domain.User;
 import exceptions.MustBeLaterThanTodayException;
@@ -50,6 +51,8 @@ public interface BLFacade {
 	public User isLogin(String email, String pass);
 
 	public boolean reportSale(Integer saleNumber, String reason);
+
+	public List<Report> getReportsForSeller(String sellerEmail);
 
 	/**
 	 * This method calls the data access to initialize the database with some

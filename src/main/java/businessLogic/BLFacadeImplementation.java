@@ -6,7 +6,7 @@ import java.util.List;
 
 import dataAccess.HibernateDataAccess;
 import domain.Sale;
-import domain.Seller;
+import domain.Report;
 import domain.User;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
@@ -69,6 +69,10 @@ public class BLFacadeImplementation implements BLFacade {
 
 	public boolean reportSale(Integer saleNumber, String reason) {
 		return dbManager.reportSale(saleNumber, reason);
+	}
+
+	public List<Report> getReportsForSeller(String sellerEmail) {
+		return dbManager.getReportsForSeller(sellerEmail);
 	}
 
 	/**

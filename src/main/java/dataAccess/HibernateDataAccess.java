@@ -216,6 +216,18 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
+
+	public List<Report> getReportsForSeller(String sellerEmail) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			TypedQuery<Report> query = em.createQuery(
+					"SELECT r FROM Report r WHERE r.seller.email = ?1 ORDER BY r.reportDate DESC", Report.class);
+			query.setParameter(1, sellerEmail);
+			return query.getResultList();
+		} finally {
+			em.close();
+		}
+	}
 	
 	public String register(String email, String name, String pass) throws UserAlreadyExistException {
 		EntityManager em = JPAUtil.getEntityManager();

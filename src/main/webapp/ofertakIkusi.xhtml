@@ -5,6 +5,9 @@
 	xmlns:ui="jakarta.faces.facelets">
 
 <f:view>
+	<f:metadata>
+		<f:viewAction action="#{bilatuEskaintza.loadAllSales}" onPostback="false" />
+	</f:metadata>
 
 	<h:head>
 		<title>Ofertak Ikusi</title>
@@ -52,8 +55,7 @@
 					</p:column>
 
 					<f:facet name="footer">
-						<span class="font-bold">Guztira
-							#{bilatuEskaintza.sales.size()} oferta daude.</span>
+						<span class="font-bold">Guztira #{bilatuEskaintza.sales.size()} oferta daude.</span>
 					</f:facet>
 				</p:dataTable>
 			</div>
