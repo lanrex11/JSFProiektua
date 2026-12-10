@@ -20,6 +20,12 @@ public class Seller extends User implements Serializable {
 
 	@OneToMany(targetEntity = Sale.class, mappedBy = "seller", fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
 	private List<Sale> sales = new ArrayList<Sale>();
+	
+	@ManyToMany(fetch = FetchType.LAZY) 
+	//Sale bat hainbat erabiltzaileengatik gorde daiteke
+	//Erabiltzaile bat hainbat sale gorde ditzake
+	//M:N eralazioa
+	private List<Sale> wishList = new ArrayList<>();
 
 	public Seller() {
 		super();

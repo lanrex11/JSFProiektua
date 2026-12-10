@@ -28,7 +28,7 @@ import jakarta.inject.Named;
 public class BilatuEskaintzakBean implements Serializable {
 	private static final long serialVersionUID = 1L;
 
-	private String filtro;
+	private String iragazkia;
 	private List<Sale> sales;
 	private BLFacade facadeBL;
 	private Sale selectedSale;
@@ -39,15 +39,15 @@ public class BilatuEskaintzakBean implements Serializable {
 	public BilatuEskaintzakBean() {
 		facadeBL = FacadeBean.getBusinessLogic();
 		sales = new ArrayList<Sale>();
-		filtro = "";
+		iragazkia = "";
 	}
 
 	public String getFiltro() {
-		return filtro;
+		return iragazkia;
 	}
 
 	public void setFiltro(String filtro) {
-		this.filtro = filtro;
+		this.iragazkia = filtro;
 	}
 
 	public List<Sale> getSales() {
@@ -55,12 +55,12 @@ public class BilatuEskaintzakBean implements Serializable {
 	}
 
 	public List<Sale> querySales() {
-		sales = facadeBL.getPublishedSales(filtro, new Date(), loginBean.getCurrentUserEmail());
+		sales = facadeBL.getPublishedSales(iragazkia, new Date(), loginBean.getCurrentUserEmail());
 		return sales;
 	}
 
 	public void loadAllSales() {
-		filtro = "";
+		iragazkia = "";
 		querySales();
 	}
 
