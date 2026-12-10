@@ -55,7 +55,7 @@ public class BilatuEskaintzakBean implements Serializable {
 	}
 
 	public List<Sale> querySales() {
-		sales = facadeBL.getPublishedSales(filtro, new Date());
+		sales = facadeBL.getPublishedSales(filtro, new Date(), loginBean.getEmail());
 		return sales;
 	}
 

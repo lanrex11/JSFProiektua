@@ -158,31 +158,7 @@ public class HibernateDataAccess {
 		}
 	}
 
-	/**
-	 * This method retrieves all the products that contain a desc text in a title
-	 * 
-	 * @param desc the text to search
-	 * @return collection of products that contain desc in a title
-	 */
-	public List<Sale> getSales(String desc) {
-		System.out.println(">> DataAccess: getProducts=> from= " + desc);
-		EntityManager em = JPAUtil.getEntityManager();
-		
-		List<Sale> res = new ArrayList<Sale>();
-		TypedQuery<Sale> query = em.createQuery(
-				"SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.saleStatus = ?2", Sale.class);
-		query.setParameter(1, "%" + desc + "%");
-		query.setParameter(2, SaleStatusType.ON_SALE);
-
-		//Lazy erabiltzen bada, produktuak kargatu
-		List<Sale> sales = query.getResultList();
-		for (Sale sale : sales) {
-			res.add(sale);
-		}
-		em.close();
-		return res;
-	}
-
+	
 	/**
 	 * This method retrieves the products that contain a desc text in a title and
 	 * the publicationDate today or before
@@ -190,7 +166,7 @@ public class HibernateDataAccess {
 	 * @param desc the text to search
 	 * @return collection of products that contain desc in a title
 	 */
-	public List<Sale> getPublishedSales(String desc, Date pubDate) {
+	public List<Sale> getPublishedSales(String desc, Date pubDate, String email) {
 		System.out.println(">> DataAccess: getProducts=> from= " + desc);
 		EntityManager em = JPAUtil.getEntityManager();
 		List<Sale> res = new ArrayList<Sale>();
@@ -204,7 +180,8 @@ public class HibernateDataAccess {
 		//Lazy erabiltzen bada, produktuak kargatu
 		List<Sale> sales = query.getResultList();
 		for (Sale sale : sales) {
-			res.add(sale);
+			if (sale.getSeller().getEmail() != email)
+				res.add(sale);
 		}
 		em.close();
 		return res;
