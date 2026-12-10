@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:p="primefaces" xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+
+<f:view>
+	<f:metadata>
+		<f:viewAction action="#{wishList.loadWishList}" onPostback="false" />
+	</f:metadata>
+
+	<h:head>
+		<title>Nire gogokoak</title>
+		<h:outputStylesheet library="css" name="style.css" />
+	</h:head>
+
+	<h:body styleClass="page">
+		<ui:include src="/WEB-INF/facelets/templates/Header.xhtml" />
+		<h:form id="whisList" styleClass="content-card offers-form">
+			<h1>Nire gogokoak</h1>
+			<p:messages id="messages" styleClass="page-messages" />
+
+			<div class="table-card">
+				<p:dataTable id="wishListTable" var="sale" value="#{wishList.sales}"
+					emptyMessage="Ez daukazu gogokorik gordeta.">
+					<p:column headerText="Titulua">
+						<h:outputText value="#{sale.title}" />
+					</p:column>
+					<p:column headerText="Prezioa">
+						<h:outputText value="#{sale.price}">
+							<f:convertNumber type="currency" currencySymbol="€" locale="es_ES" />
+						</h:outputText>
+					</p:column>
+					<p:column headerText="Publikazio data">
+						<h:outputText value="#{sale.publicationDate}">
+							<f:convertDateTime pattern="yyyy/MM/dd" />
+						</h:outputText>
+					</p:column>
+					<p:column headerText="Ekintza">
+						<p:commandButton value="Kendu" icon="pi pi-trash"
+							action="#{wishList.removeSale(sale.saleNumber)}"
+							update="whisList" styleClass="action-button action-button-secondary" />
+					</p:column>
+				</p:dataTable>
+			</div>
+
+			<div class="button-row form-actions">
+				<p:button value="Ikusi eskaintzak" outcome="ofertakIkusi"
+					styleClass="action-button action-button-secondary" />
+			</div>
+		</h:form>
+	</h:body>
+</f:view>
+</html>

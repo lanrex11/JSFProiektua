@@ -54,6 +54,12 @@ public interface BLFacade {
 
 	public List<Report> getReportsForSeller(String sellerEmail);
 
+	public boolean addToWishList(String sellerEmail, Integer saleNumber);
+
+	public boolean removeFromWishList(String sellerEmail, Integer saleNumber);
+
+	public List<Sale> getWishList(String sellerEmail);
+
 	/**
 	 * This method calls the data access to initialize the database with some
 	 * sellers and products. It is only invoked when the option "initialize" is

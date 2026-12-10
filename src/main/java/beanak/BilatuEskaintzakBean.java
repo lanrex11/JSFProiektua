@@ -7,7 +7,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.primefaces.event.SelectEvent;
 import org.primefaces.model.DefaultStreamedContent;
@@ -33,6 +35,7 @@ public class BilatuEskaintzakBean implements Serializable {
 	private BLFacade facadeBL;
 	private Sale selectedSale;
 	private String reportReason;
+	private Set<Integer> favoriteSaleNumbers = new HashSet<>();
 	@Inject
 	private LoginBean loginBean;
 
@@ -62,6 +65,34 @@ public class BilatuEskaintzakBean implements Serializable {
 	public void loadAllSales() {
 		iragazkia = "";
 		querySales();
+		favoriteSaleNumbers.clear();
+		if (loginBean.isSeller() && loginBean.getCurrentUserEmail() != null) {
+			for (Sale favorite : facadeBL.getWishList(loginBean.getCurrentUserEmail())) {
+				favoriteSaleNumbers.add(favorite.getSaleNumber());
+			}
+		}
+	}
+
+	public boolean isFavorite(Integer saleNumber) {
+		return saleNumber != null && favoriteSaleNumbers.contains(saleNumber);
+	}
+
+	public void addSaleToWishList(Integer saleNumber) {
+		FacesContext context = FacesContext.getCurrentInstance();
+		if (loginBean == null || !loginBean.isSeller() || loginBean.getCurrentUserEmail() == null) {
+			context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+					"Saioa hasi behar duzu eskaintzak gogokoetan gordetzeko.", null));
+			return;
+		}
+
+		boolean added = facadeBL.addToWishList(loginBean.getCurrentUserEmail(), saleNumber);
+		if (added) {
+			favoriteSaleNumbers.add(saleNumber);
+		}
+		String message = added ? "Eskaintza gogokoetan gorde da."
+				: "Eskaintza ezin izan da gorde.";
+		FacesMessage.Severity severity = added ? FacesMessage.SEVERITY_INFO : FacesMessage.SEVERITY_WARN;
+		context.addMessage(null, new FacesMessage(severity, message, null));
 	}
 
 	public Sale getSelectedSale() {

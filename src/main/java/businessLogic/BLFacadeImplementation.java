@@ -75,6 +75,18 @@ public class BLFacadeImplementation implements BLFacade {
 		return dbManager.getReportsForSeller(sellerEmail);
 	}
 
+	public boolean addToWishList(String sellerEmail, Integer saleNumber) {
+		return dbManager.addToWishList(sellerEmail, saleNumber);
+	}
+
+	public boolean removeFromWishList(String sellerEmail, Integer saleNumber) {
+		return dbManager.removeFromWishList(sellerEmail, saleNumber);
+	}
+
+	public List<Sale> getWishList(String sellerEmail) {
+		return dbManager.getWishList(sellerEmail);
+	}
+
 	/**
 	 * {@inheritDoc}
 	 */

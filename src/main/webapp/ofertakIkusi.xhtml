@@ -18,6 +18,7 @@
 		<ui:include src="/WEB-INF/facelets/templates/Header.xhtml" />
 		<h:form styleClass="content-card offers-form">
 			<h1>Eskaintzak</h1>
+			<p:messages id="messages" styleClass="page-messages" />
 			<div id="eskaintzakBilatu" class="search-bar">
 				<h:inputText id="filtroa" styleClass="search-input" value="#{bilatuEskaintza.filtro}" />
 				<p:commandButton value="Eskaintzak bilatu"
@@ -52,6 +53,15 @@
 						<h:outputText value="#{sale.publicationDate}">
 							<f:convertDateTime pattern="yyyy/MM/dd" />
 						</h:outputText>
+					</p:column>
+					<p:column headerText="Gogokoak">
+						<p:commandButton
+							value="#{bilatuEskaintza.isFavorite(sale.saleNumber) ? 'Gordeta' : 'Gorde'}"
+							icon="#{bilatuEskaintza.isFavorite(sale.saleNumber) ? 'pi pi-heart-fill' : 'pi pi-heart'}"
+							action="#{bilatuEskaintza.addSaleToWishList(sale.saleNumber)}"
+							update="taula" rendered="#{login.seller}"
+							disabled="#{bilatuEskaintza.isFavorite(sale.saleNumber)}"
+							styleClass="action-button" />
 					</p:column>
 
 					<f:facet name="footer">

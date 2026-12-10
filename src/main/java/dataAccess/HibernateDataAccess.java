@@ -187,6 +187,77 @@ public class HibernateDataAccess {
 		return res;
 	}
 
+	public boolean addToWishList(String sellerEmail, Integer saleNumber) {
+		if (sellerEmail == null || saleNumber == null) {
+			return false;
+		}
+
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			Seller seller = em.find(Seller.class, sellerEmail);
+			Sale sale = em.find(Sale.class, saleNumber);
+			if (seller == null || sale == null || sale.getSaleStatus() != SaleStatusType.ON_SALE) {
+				em.getTransaction().rollback();
+				return false;
+			}
+
+			if (!seller.addToWishList(sale)) {
+				em.getTransaction().commit();
+				return false;
+			}
+
+			em.getTransaction().commit();
+			return true;
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
+
+	public boolean removeFromWishList(String sellerEmail, Integer saleNumber) {
+		if (sellerEmail == null || saleNumber == null) {
+			return false;
+		}
+
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			Seller seller = em.find(Seller.class, sellerEmail);
+			if (seller == null || !seller.removeFromWishList(saleNumber)) {
+				em.getTransaction().rollback();
+				return false;
+			}
+
+			em.getTransaction().commit();
+			return true;
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
+
+	public List<Sale> getWishList(String sellerEmail) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			TypedQuery<Sale> query = em.createQuery(
+					"SELECT s FROM Seller seller JOIN seller.wishList s WHERE seller.email = ?1 ORDER BY s.pubDate DESC",
+					Sale.class);
+			query.setParameter(1, sellerEmail);
+			return query.getResultList();
+		} finally {
+			em.close();
+		}
+	}
+
 	public boolean reportSale(Integer saleNumber, String reason) {
 		if (saleNumber == null || reason == null || reason.length() == 0) {
 			return false;
