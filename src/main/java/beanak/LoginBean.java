@@ -54,7 +54,7 @@ public class LoginBean implements Serializable {
 		currentUserIsSeller = false;
 		currentUserIsAdmin = false;
 		FacesContext.getCurrentInstance().getExternalContext().invalidateSession();
-		return "Main?faces-redirect=true";
+		return "logout";
 	}
 
 
