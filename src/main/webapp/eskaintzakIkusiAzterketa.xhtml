@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:p="primefaces" xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+
+<f:view>
+	<!-- TODO -->
+	<f:metadata>
+		<f:viewAction action="#{bilatuEskaintzaDesk.loadAllSales}" onPostback="false" />
+	</f:metadata>
+
+	<h:head>
+		<title>Eskaintzak deskibapenaren arabera ikusi</title>
+		<h:outputStylesheet library="css" name="style.css" />
+	</h:head>
+
+	<h:body styleClass="page">
+		<ui:include src="/WEB-INF/facelets/templates/Header.xhtml" />
+		<h:form styleClass="content-card offers-form">
+			<h1>Eskaintzak Deskribapenaren arabera</h1>
+			<p:messages id="messages" styleClass="page-messages" />
+			<div id="eskaintzakBilatuDesk" class="search-bar">
+				<h:inputText id="filtroa" styleClass="search-input" value="#{bilatuEskaintzaDesk.filtro}" />
+				<p:commandButton value="Eskaintzak bilatu"
+					styleClass="action-button" action="#{bilatuEskaintzaDesk.querySales}"
+					ajax="true" update="taula" />
+				<p:button value="Atzera" styleClass="action-button action-button-secondary" outcome="Main" />
+			</div>
+			<div class="table-card">
+				<!-- sale aldagaia definitu p:column-etan -->
+				<p:dataTable id="taula" var="sale" value="#{bilatuEskaintzaDesk.sales}"
+					selectionMode="single" rowKey="#{sale.saleNumber}"
+					emptyMessage="Ez da eskaintzarik aurkitu">
+
+					<p:ajax event="rowDblselect"
+						listener="#{bilatuEskaintzaDesk.onRowDblSelect}" />
+					<f:facet name="header">
+               		 Eskaintzan dauden produktuak (Click bikoitza eskaintza ikusteko)
+          			</f:facet>
+
+					<p:column headerText="Titulua">
+						<h:outputText value="#{sale.title}" />
+					</p:column>
+
+					<p:column headerText="Prezioa">
+						<h:outputText value="#{sale.price}">
+							<f:convertNumber type="currency" currencySymbol="€"
+								locale="es_ES" />
+						</h:outputText>
+					</p:column>
+
+					<p:column headerText="Publikazio data">
+						<h:outputText value="#{sale.publicationDate}">
+							<f:convertDateTime pattern="yyyy/MM/dd" />
+						</h:outputText>
+					</p:column>
+					<p:column headerText="Gogokoak">
+						<p:commandButton
+							value="#{bilatuEskaintzaDesk.isFavorite(sale.saleNumber) ? 'Gordeta' : 'Gorde'}"
+							icon="#{bilatuEskaintzaDesk.isFavorite(sale.saleNumber) ? 'pi pi-heart-fill' : 'pi pi-heart'}"
+							action="#{bilatuEskaintzaDesk.addSaleToWishList(sale.saleNumber)}"
+							update="taula" rendered="#{login.seller}"
+							disabled="#{bilatuEskaintzaDesk.isFavorite(sale.saleNumber)}"
+							styleClass="action-button" />
+					</p:column>
+
+					<f:facet name="footer">
+						<span class="font-bold">Guztira #{bilatuEskaintzaDesk.sales.size()} oferta daude.</span>
+					</f:facet>
+				</p:dataTable>
+			</div>
+
+
+
+		</h:form>
+	</h:body>
+
+</f:view>
+
+</html>

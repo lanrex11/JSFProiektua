@@ -16,7 +16,7 @@
 		<h1>Eskaintzaren xehetasunak</h1>
 		<!-- rendered false denean elementua ez da agertuko orrian:-->
 		<!-- div bakoitzen rendered ez jartzeko  h:panelGroup batean sartuko dugu-->
-		<h:panelGroup layout="block" styleClass="detail-content" rendered="#{bilatuEskaintza.selectedSale != null}">
+		<h:panelGroup layout="block" styleClass="detail-content" rendered="#{bilatuEskaintzaDesk.selectedSale != null}">
 
 			<h2>Produktuaren informazioa</h2>
 
@@ -26,17 +26,17 @@
 				<div class="detail-info">
 					<div class="detail-row">
 						<h:outputLabel styleClass="detail-label" value="Titulua:" />
-						<h:outputText value="#{bilatuEskaintza.selectedSale.title}" />
+						<h:outputText value="#{bilatuEskaintzaDesk.selectedSale.title}" />
 					</div>
 
 					<div class="detail-row">
 						<h:outputLabel styleClass="detail-label" value="Deskripzioa:" />
-						<h:outputText value="#{bilatuEskaintza.selectedSale.description}" />
+						<h:outputText value="#{bilatuEskaintzaDesk.selectedSale.description}" />
 					</div>
 
 					<div class="detail-row">
 						<h:outputLabel styleClass="detail-label" value="Prezioa: " />
-						<h:outputText value="#{bilatuEskaintza.selectedSale.price}">
+						<h:outputText value="#{bilatuEskaintzaDesk.selectedSale.price}">
 							<f:convertNumber type="currency" currencySymbol="€"
 								locale="es_ES" />
 						</h:outputText>
@@ -44,13 +44,13 @@
 
 					<div class="detail-row">
 						<h:outputLabel styleClass="detail-label" value="Egoera:" />
-						<h:outputText value="#{bilatuEskaintza.selectedSale.egoera}" />
+						<h:outputText value="#{bilatuEskaintzaDesk.selectedSale.egoera}" />
 					</div>
 
 					<div class="detail-row">
 						<h:outputLabel styleClass="detail-label" value="Publikazio data:" />
 						<h:outputText
-							value="#{bilatuEskaintza.selectedSale.publicationDate}">
+							value="#{bilatuEskaintzaDesk.selectedSale.publicationDate}">
 							<f:convertDateTime pattern="yyyy/MM/dd" />
 						</h:outputText>
 					</div>
@@ -58,9 +58,9 @@
 
 				<!-- ESKUINA: irudia -->
 				<div class="detail-image-wrap">
-					<p:graphicImage value="#{bilatuEskaintza.argazkia}" cache="false"
+					<p:graphicImage value="#{bilatuEskaintzaDesk.argazkia}" cache="false"
 						styleClass="sale-image"
-						rendered="#{bilatuEskaintza.selectedSale.file != null}" />
+						rendered="#{bilatuEskaintzaDesk.selectedSale.file != null}" />
 				</div>
 
 			</div>
@@ -68,27 +68,27 @@
 		</h:panelGroup>
 
 		<h:outputText styleClass="empty-selection" value="Ez da eskaintzarik hautatu."
-			rendered="#{bilatuEskaintza.selectedSale == null}" />
+			rendered="#{bilatuEskaintzaDesk.selectedSale == null}" />
 
 		<h:panelGroup layout="block" styleClass="admin-report-form"
 			rendered="#{login.admin}"
-			disabled="#{not bilatuEskaintza.selectedSaleOnSale}">
+			disabled="#{not bilatuEskaintzaDesk.selectedSaleOnSale}">
 			<br/>
 			<h2>Kendu eskaintza katalogotik</h2>
 			<div class="eremua">
 				<h:outputLabel for="reportReason" value="Arrazoia:" />
-				<p:inputTextarea id="reportReason" value="#{bilatuEskaintza.reportReason}"
+				<p:inputTextarea id="reportReason" value="#{bilatuEskaintzaDesk.reportReason}"
 					rows="3" maxlength="1000" required="true"
 					requiredMessage="Idatzi eskaintza kentzeko arrazoia." />
 				<p:message for="reportReason" />
 			</div>
 			<p:commandButton value="Kendu katalogotik"
-				action="#{bilatuEskaintza.reportSelectedSale}" ajax="false"
+				action="#{bilatuEskaintzaDesk.reportSelectedSale}" ajax="false"
 				styleClass="action-button admin-report-button" />
 		</h:panelGroup>
 
 		<div class="button-row detail-actions">
-			<p:button value="Atzera" styleClass="action-button action-button-secondary" outcome="ofertakIkusi" />
+			<p:button value="Atzera" styleClass="action-button action-button-secondary" outcome="eskaintzakIkusiAzterketa" />
 		</div>
 		<p:messages id="mezuak" styleClass="page-messages" />
 		</h:form>

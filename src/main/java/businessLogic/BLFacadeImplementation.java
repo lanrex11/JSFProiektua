@@ -52,12 +52,18 @@ public class BLFacadeImplementation implements BLFacade {
 	 * {@inheritDoc}
 	 */
 
-	public List<Sale> getPublishedSales(String desc, Date pubDate, String email) {
+	public List<Sale> getPublishedSales(String iragazkia, Date pubDate, String email) {
 
-		List<Sale> rides = dbManager.getPublishedSales(desc, pubDate, email);
+		List<Sale> rides = dbManager.getPublishedSales(iragazkia, pubDate, email);
 
 		return rides;
 	}
+	@Override
+	public List<Sale> getPublishedSalesByDesk(String iragazkia, Date date) {
+		List<Sale> rides = dbManager.getPublishedSalesByDesk(iragazkia, date);
+		return rides;
+	}
+
 
 	public String register(String email, String name, String pass) throws UserAlreadyExistException {
 		return dbManager.register(email, name, pass);
@@ -116,5 +122,6 @@ public class BLFacadeImplementation implements BLFacade {
 		}
 		return null;
 	}
+
 
 }

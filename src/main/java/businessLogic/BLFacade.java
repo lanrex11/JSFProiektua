@@ -40,11 +40,14 @@ public interface BLFacade {
 	 * * This method retrieves the products that contain a desc text in a title and
 	 * the publicationDate today or before
 	 * 
-	 * @param desc    the text to search
+	 * @param iragazkia    the text to search
 	 * @param pubDate the date of the publication date
 	 * @return collection of sales that contain desc and published before pubDate
 	 */
-	public List<Sale> getPublishedSales(String desc, Date pubDate, String email);
+	public List<Sale> getPublishedSales(String iragazkia, Date pubDate, String email);
+	
+	public List<Sale> getPublishedSalesByDesk(String iragazkia, Date date);
+
 
 	public String register(String email, String name, String pass) throws UserAlreadyExistException;
 
@@ -68,5 +71,6 @@ public interface BLFacade {
 	public void initializeBD();
 
 	public Image downloadImage(String imageName);
+
 
 }

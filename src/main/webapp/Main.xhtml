@@ -19,15 +19,17 @@
 				<div class="button-row home-actions">
 					<p:button value="Ikusi ofertak" outcome="ofertakIkusi"
 						styleClass="action-button" />
-						
+					<p:button value="ESKAINTZAK IKUSI" outcome="eskaintzakIkusiAzterketa"
+						styleClass="action-button" />
+
 					<p:button value="Sortu eskaintza" outcome="sortuOferta"
 						styleClass="action-button action-button-secondary"
 						rendered="#{login.loggedIn}" disabled="#{not login.seller}" />
-						
+
 					<p:button value="Report-ak ikusi" outcome="reportakIkusi"
 						styleClass="action-button action-button-secondary"
 						rendered="#{login.loggedIn}" disabled="#{not login.seller}" />
-						
+
 					<p:button value="Gogokoak ikusi" outcome="wishlist"
 						styleClass="action-button action-button-secondary"
 						rendered="#{login.loggedIn}" disabled="#{not login.seller}" />
