@@ -50,7 +50,6 @@ public class CreateSaleBean implements Serializable {
 	@Inject
 	private LoginBean loginBean;
 
-	// TODO Facadetik irakurri
 	public CreateSaleBean() {
 		facadeBL = FacadeBean.getBusinessLogic();
 		egoerak = new ArrayList<String>(Arrays.asList("Berria", "Oso Ona", "Egokia", "Oso zaharra"));
@@ -105,9 +104,6 @@ public class CreateSaleBean implements Serializable {
 
 	public void onDateSelect(SelectEvent event) {
 		FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Data aukeratua: " + event.getObject()));
-		// FacesContext.getCurrentInstance().addMessage(null, new
-		// FacesMessage(FacesMessage.SEVERITY_INFO ,"Data aukeratua: " +
-		// event.getObject(),null));
 	}
 
 	public Date getGaur() {
@@ -123,6 +119,7 @@ public class CreateSaleBean implements Serializable {
 		this.file = file;
 	}
 
+	//Adimen artifiziala iradokita
 	public void argazkiaIgo(FileUploadEvent event) {
 		try {
 			file = event.getFile();
@@ -152,6 +149,7 @@ public class CreateSaleBean implements Serializable {
 		
 			
 			//Main menuan mezua ikusteko flash-ean gorde
+			//Adimen Artifizialak iradokizuna eman mezua bidaltzeko
 			FacesContext context = FacesContext.getCurrentInstance();
 			context.getExternalContext().getFlash().setKeepMessages(true);
 			context.addMessage(null, new FacesMessage("Eskaintza ondo sortu da!"));	
@@ -174,6 +172,7 @@ public class CreateSaleBean implements Serializable {
 		return argazkiaFile != null && argazkiaFile.exists();
 	}
 
+	//Adimen artifiziala iradokita
 	public StreamedContent getAurrebista() {
 		if (!isArgazkiaAukeratuta()) {
 			return null;

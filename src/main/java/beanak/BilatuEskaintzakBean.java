@@ -156,7 +156,7 @@ public class BilatuEskaintzakBean implements Serializable {
 	}
 	
 	
-	
+	//Adimen artifiziala iradokita
 	public StreamedContent getArgazkia() {
 	    if (selectedSale == null || selectedSale.getFile() == null) {
 	        return null;
