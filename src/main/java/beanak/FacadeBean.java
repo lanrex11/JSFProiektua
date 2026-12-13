@@ -3,9 +3,7 @@ package beanak;
 
 import businessLogic.BLFacade;
 import businessLogic.BLFacadeImplementation;
-import dataAccess.DataAccess;
 import dataAccess.HibernateDataAccess;
-
 public class FacadeBean {
 	private static FacadeBean singleton = new FacadeBean();
 	private static BLFacade facadeInterface;

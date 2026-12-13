@@ -114,18 +114,12 @@ public class HibernateDataAccess {
 		System.out.println(">> DataAccess: createSale=> title= " + title + " seller=" + sellerEmail);
 		if (title == null || description == null || pubDate == null || sellerEmail == null)
 			throw new ParamNullException(
-					//ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ParamNullException"));
 					"DataAccess.ParamNullException");
 
 		if (pubDate.before(UtilDate.trim(new Date()))) {
 			throw new MustBeLaterThanTodayException(
-					//ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorSaleMustBeLaterThanToday"));
 					"DataAccess.ErrorSaleMustBeLaterThanToday");
 		}
-		//if (file==null)
-			//throw new FileNotUploadedException(
-					//ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorFileNotUploadedException"));
-					//"DataAccess.ErrorFileNotUploadedException");
 		
 		EntityManager em = JPAUtil.getEntityManager();
 		
